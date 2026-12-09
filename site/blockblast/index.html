@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<link rel="manifest" href="manifest.json">
+	<meta name="theme-color" content="#050b2e">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<link rel="apple-touch-icon" href="icons/icon-192.png">
+	<title>BlockBlast</title>
+	<link rel="stylesheet" href="./style.css" />
+</head>
+<body data-theme="classic">
+	<div class="site">
+
+		<!-- ===== Сторінка: головне меню ===== -->
+		<section class="page" data-screen="menu" hidden>
+			<div class="page_body page_center">
+				<h1 class="menu_title">Block Blast</h1>
+
+				<button class="account_chip" type="button" data-js-menu-account>
+					<span class="avatar" data-js-menu-avatar></span>
+					<span class="account_chip_text">
+						<span class="account_chip_name" data-js-menu-nick>Гість</span>
+						<span class="account_chip_hint" data-js-menu-hint>Увійти або зареєструватись</span>
+					</span>
+				</button>
+
+				<div class="menu_streak">
+					<span class="menu_streak_icon">🔥</span>
+					<div>
+						<div class="menu_streak_label">Серія входів</div>
+						<div class="menu_streak_value" data-js-menu-streak>1 день поспіль</div>
+					</div>
+				</div>
+
+				<button class="menu_button menu_button_main" type="button" data-js-menu-play>Грати</button>
+				<button class="menu_button" type="button" data-js-menu-leaderboard>Таблиця лідерів</button>
+				<button class="menu_button" type="button" data-js-menu-settings>Налаштування</button>
+
+				<p class="net_status" data-js-net-status></p>
+			</div>
+		</section>
+
+		<!-- ===== Сторінка: таблиця лідерів ===== -->
+		<section class="page" data-screen="leaderboard" hidden>
+			<header class="page_header">
+				<button class="back_button" type="button" data-js-back>← Назад</button>
+				<h2 class="page_title">Таблиця лідерів</h2>
+			</header>
+			<div class="page_body">
+				<p class="notice" data-js-lb-message hidden></p>
+				<button class="menu_button" type="button" data-js-lb-retry hidden>Спробувати ще раз</button>
+				<ol class="lb_list" data-js-lb-list></ol>
+				<div class="lb_footer" data-js-lb-footer hidden>
+					<p></p>
+					<button class="menu_button menu_button_main" type="button" data-js-lb-login hidden>Увійти або зареєструватись</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Сторінка: акаунт ===== -->
+		<section class="page" data-screen="account" hidden>
+			<header class="page_header">
+				<button class="back_button" type="button" data-js-back>← Назад</button>
+				<h2 class="page_title">Акаунт</h2>
+			</header>
+			<div class="page_body">
+				<p class="notice" data-js-acc-notice hidden></p>
+
+				<!-- Гість: вхід і реєстрація -->
+				<div data-js-acc-guest hidden>
+					<div class="tabs">
+						<button class="tab tab_active" type="button" data-js-acc-tab="login">Вхід</button>
+						<button class="tab" type="button" data-js-acc-tab="register">Реєстрація</button>
+					</div>
+					<form class="form" data-js-acc-form novalidate>
+						<label class="field" data-js-acc-nick-field hidden>
+							<span>Нік</span>
+							<input type="text" maxlength="16" autocomplete="nickname" data-js-acc-nick>
+						</label>
+						<label class="field">
+							<span>Електронна пошта</span>
+							<input type="email" autocomplete="email" inputmode="email" data-js-acc-email>
+						</label>
+						<label class="field">
+							<span>Пароль</span>
+							<input type="password" autocomplete="current-password" data-js-acc-password>
+						</label>
+						<p class="form_error" data-js-acc-error hidden></p>
+						<button class="menu_button menu_button_main" type="submit" data-js-acc-submit>Увійти</button>
+						<button class="link_button" type="button" data-js-acc-reset>Забули пароль?</button>
+					</form>
+				</div>
+
+				<!-- Профіль -->
+				<div data-js-acc-profile hidden>
+					<div class="profile_card">
+						<div class="avatar avatar_big" data-js-acc-avatar></div>
+						<div class="profile_nick" data-js-acc-nick-text></div>
+						<div class="profile_email" data-js-acc-email-text></div>
+						<div class="profile_best">Рекорд: <b data-js-acc-best>0</b></div>
+						<div class="sync_status" data-js-acc-sync></div>
+					</div>
+
+					<h3 class="section_title">Аватарка</h3>
+					<div class="avatar_grid" data-js-acc-presets></div>
+					<label class="menu_button upload_button" data-js-acc-edit>
+						Завантажити своє фото
+						<input type="file" accept="image/*" hidden data-js-acc-file data-js-acc-edit>
+					</label>
+
+					<h3 class="section_title">Нік</h3>
+					<div class="nick_row">
+						<input type="text" maxlength="16" autocomplete="off" data-js-acc-nick-edit data-js-acc-edit>
+						<button class="menu_button" type="button" data-js-acc-nick-save data-js-acc-edit>Зберегти</button>
+					</div>
+					<p class="form_error" data-js-acc-edit-message hidden></p>
+
+					<button class="menu_button menu_button_danger" type="button" data-js-acc-logout>Вийти з акаунта</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Сторінка: налаштування ===== -->
+		<section class="page" data-screen="settings" hidden>
+			<header class="page_header">
+				<button class="back_button" type="button" data-js-back>← Назад</button>
+				<h2 class="page_title">Налаштування</h2>
+			</header>
+			<div class="page_body">
+				<p class="notice">Поки що тут порожньо.</p>
+			</div>
+		</section>
+
+		<!-- ===== Сторінка: гра ===== -->
+		<section class="page page_game" data-screen="game" hidden>
+			<div class="game">
+				<div class="game_header">
+					<div class="menu" data-js-menu-open>☰</div>
+					<div class="game_stat">
+						<div class="text">Рахунок</div>
+						<div class="balls" data-js-score>0</div>
+						<i class="stat_line"></i>
+						<div class="max_balls">Найкращий <span data-js-best>0</span></div>
+					</div>
+					<div class="win_streak" data-js-streak>🔥 1</div>
+				</div>
+
+				<div class="board">
+					<div class="game_board" data-js-board></div>
+					<div class="toast" data-js-toast></div>
+				</div>
+
+				<div class="game_bar" data-js-bar></div>
+			</div>
+
+			<div class="game_over" data-js-over hidden>
+				<h2 class="game_over_title">Гру завершено</h2>
+				<p class="game_over_score">Рахунок: <span data-js-over-score>0</span></p>
+				<ul class="game_over_stats">
+					<li>Фігур поставлено: <span data-js-stat-pieces>0</span></li>
+					<li>Ліній очищено: <span data-js-stat-lines>0</span></li>
+					<li>Найкраще комбо: <span data-js-stat-combo>0</span></li>
+					<li>Чистих полів: <span data-js-stat-full>0</span></li>
+				</ul>
+				<button class="restart_button" type="button" data-js-restart>Грати знову</button>
+			</div>
+		</section>
+
+	</div>
+
+	<!-- Порядок важливий: налаштування → гра → онлайн → сторінки → запуск -->
+	<script src="./firebase-config.js"></script>
+	<script src="./pieces.js"></script>
+	<script src="./board.js"></script>
+	<script src="./solver.js"></script>
+	<script src="./dnd.js"></script>
+	<script src="./avatar.js"></script>
+	<script src="./screens.js"></script>
+	<script src="./online.js"></script>
+	<script src="./menu.js"></script>
+	<script src="./account.js"></script>
+	<script src="./leaderboard.js"></script>
+	<script src="./game.js"></script>
+	<script src="./app.js"></script>
+	<script>
+		if ("serviceWorker" in navigator) {
+			window.addEventListener("load", () => {
+				navigator.serviceWorker.register("./sw.js")
+			})
+		}
+	</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// Правила Firestore для Block Blast.
+// Вставте їх у Firebase Console → Firestore Database → Rules → Publish
+// (покрокова інструкція в README_FIREBASE.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ПРИВАТНО: електронна пошта, нік і аватарка. Бачить і змінює лише сам власник.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // ПУБЛІЧНО: таблиця лідерів. Читати можуть усі, писати лише власник свого запису.
+    match /leaderboard/{uid} {
+      allow read: if true;
+
+      allow create: if request.auth != null && request.auth.uid == uid
+        && validEntry(request.resource.data);
+
+      // Рекорд можна лише збільшувати (або лишати як є, коли міняються нік чи аватарка)
+      allow update: if request.auth != null && request.auth.uid == uid
+        && validEntry(request.resource.data)
+        && request.resource.data.bestScore >= resource.data.bestScore;
+
+      allow delete: if false;
+    }
+
+    function validEntry(data) {
+      return data.keys().hasOnly(['nick', 'avatar', 'bestScore', 'updatedAt'])
+        && data.nick is string
+        && data.nick.size() >= 2 && data.nick.size() <= 16
+        && data.avatar is string
+        && data.avatar.size() <= 30000
+        && data.bestScore is int
+        && data.bestScore >= 0 && data.bestScore <= 1000000000
+        && data.updatedAt == request.time;
+    }
+  }
+}
